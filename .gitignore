@@ -4,6 +4,8 @@
 *.ilk
 *.pdb
 *.user
+*.docx
+*.pdf
 .vs/
 Debug/
 Release/
