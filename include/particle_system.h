@@ -6,7 +6,7 @@
 #include <glm/glm.hpp>
 #include <vector>
 
-enum ParticleType { FIRE, SMOKE };
+enum ParticleType { FIRE, SMOKE, EMBER };
 
 struct Particle {
     glm::vec3 position;

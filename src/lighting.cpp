@@ -7,15 +7,13 @@ Lighting::Lighting() {
 
 void Lighting::Init() {
     glEnable(GL_LIGHTING);
-    glEnable(GL_NORMALIZE);     // auto-normalize normals after scaling
-    glShadeModel(GL_SMOOTH);    // smooth shading across faces
-
-    // GL_COLOR_MATERIAL lets glColor() still affect the lit color
+    glEnable(GL_NORMALIZE);
+    glShadeModel(GL_SMOOTH);
     glEnable(GL_COLOR_MATERIAL);
     glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
 
-    // --- GL_LIGHT0: Campfire point light (orange glow) ---
-    GLfloat campfireAmbient[] = { 0.05f, 0.02f, 0.0f,  1.0f };
+    // --- GL_LIGHT0: Campfire point light ---
+    GLfloat campfireAmbient[] = { 0.08f, 0.04f, 0.0f,  1.0f };
     GLfloat campfireDiffuse[] = { 1.0f,  0.5f,  0.0f,  1.0f };
     GLfloat campfireSpecular[] = { 0.8f,  0.4f,  0.0f,  1.0f };
 
@@ -23,17 +21,17 @@ void Lighting::Init() {
     glLightfv(GL_LIGHT0, GL_DIFFUSE, campfireDiffuse);
     glLightfv(GL_LIGHT0, GL_SPECULAR, campfireSpecular);
 
-    // Attenuation: bright up close, fades fast
-    glLightf(GL_LIGHT0, GL_CONSTANT_ATTENUATION, 0.3f);
-    glLightf(GL_LIGHT0, GL_LINEAR_ATTENUATION, 0.2f);
-    glLightf(GL_LIGHT0, GL_QUADRATIC_ATTENUATION, 0.05f);
+    // Reduced attenuation so light reaches the trees
+    glLightf(GL_LIGHT0, GL_CONSTANT_ATTENUATION, 0.1f);
+    glLightf(GL_LIGHT0, GL_LINEAR_ATTENUATION, 0.04f);
+    glLightf(GL_LIGHT0, GL_QUADRATIC_ATTENUATION, 0.008f);
 
     glEnable(GL_LIGHT0);
 
-    // --- GL_LIGHT1: Moonlight (dim blue-white directional) ---
-    GLfloat moonAmbient[] = { 0.02f, 0.02f, 0.05f, 1.0f };
-    GLfloat moonDiffuse[] = { 0.1f,  0.1f,  0.2f,  1.0f };
-    GLfloat moonSpecular[] = { 0.05f, 0.05f, 0.1f,  1.0f };
+    // --- GL_LIGHT1: Moonlight (brighter so trees are visible) ---
+    GLfloat moonAmbient[] = { 0.04f, 0.04f, 0.08f, 1.0f };
+    GLfloat moonDiffuse[] = { 0.25f, 0.25f, 0.4f,  1.0f };
+    GLfloat moonSpecular[] = { 0.1f,  0.1f,  0.2f,  1.0f };
 
     glLightfv(GL_LIGHT1, GL_AMBIENT, moonAmbient);
     glLightfv(GL_LIGHT1, GL_DIFFUSE, moonDiffuse);
@@ -41,8 +39,8 @@ void Lighting::Init() {
 
     glEnable(GL_LIGHT1);
 
-    // Global ambient: very dark night sky
-    GLfloat globalAmbient[] = { 0.03f, 0.03f, 0.05f, 1.0f };
+    // Slightly brighter global ambient so far objects aren't pitch black
+    GLfloat globalAmbient[] = { 0.07f, 0.07f, 0.1f, 1.0f };
     glLightModelfv(GL_LIGHT_MODEL_AMBIENT, globalAmbient);
 }
 

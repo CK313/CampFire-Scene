@@ -34,10 +34,9 @@ int Camera::Pitch(float angleDeg) {
 
 int Camera::Yaw(float angleDeg) {
     float angleRad = angleDeg * (glm::pi<float>() / 180.0f);
-    glm::quat rotation = glm::angleAxis(angleRad, GetUp());
+    glm::quat rotation = glm::angleAxis(angleRad, glm::vec3(0.0f, 1.0f, 0.0f));
     orientation_ = rotation * orientation_;
     orientation_ = glm::normalize(orientation_);
-    viewMat = glm::lookAt(position, position + forwardVector, upVector);
     return 0;
 }
 

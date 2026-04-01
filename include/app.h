@@ -37,6 +37,9 @@ public:
     Lighting* lighting_;
     ParticleSystem* fireParticles_;
     ParticleSystem* smokeParticles_;
+    ParticleSystem* emberParticles_;
+    GLuint particleTexID_;
+    GLuint fireParticleTexID_;
 
     // Window state
     int        window_width_;
@@ -58,5 +61,9 @@ void ResizeCallback(int width, int height);
 void KeyboardInputCallback(unsigned char key, int x, int y);
 void SpecialKeyInputCallback(int key, int x, int y);
 void TimerCallback(int value);
+void MouseMotionCallback(int x, int y);
+void MouseMotionCallback(int x, int y);
+void MouseWheelCallback(int wheel, int direction, int x, int y);
+
 
 #endif
